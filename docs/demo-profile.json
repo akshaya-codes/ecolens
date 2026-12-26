@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "created": "2026-12-26T11:01:52+00:00",
+ "host": {
+  "cpu": "Apple M2",
+  "os": "Darwin 22.5.0",
+  "machine": "arm64",
+  "logical_cores": 8,
+  "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)"
+ },
+ "energy_source": "time_proxy",
+ "rapl_domains": [],
+ "power_assumed_w": 15.0,
+ "idle_watts": null,
+ "l1_bytes": 65536,
+ "settings": {
+  "reps": 5,
+  "target_seconds": 0.4,
+  "largest_buffer_bytes": 268435456
+ },
+ "weights_pj": {
+  "loop": 4372.362877888241,
+  "alu": 1280.4926639522964,
+  "and": 1330.0926525739728,
+  "mul": 2788.110784700888,
+  "div": 9134.316713152808,
+  "rem": 12462.093361607416,
+  "shift": 896.838318168241,
+  "mv": 0.0,
+  "l1": 2619.350891050859,
+  "dram": 34988.8015266616,
+  "fill": 163.39198984547238
+ },
+ "weights_sd_pj": {
+  "loop": 158.2485041315978,
+  "alu": 56.863784246904856,
+  "and": 368.6773677773189,
+  "mul": 160.6726505174352,
+  "div": 247.03684299462572,
+  "rem": 1082.9441431851858,
+  "shift": 50.97201778090904,
+  "mv": 59.65975290251677,
+  "l1": 226.2867358891475,
+  "dram": 4209.376659398718,
+  "fill": 407.51269395432945
+ },
+ "provenance": {
+  "loop": "empty loop, energy per iteration",
+  "alu": "add chain minus xor chain, per op",
+  "and": "and chain minus xor chain, per op",
+  "mul": "64-bit multiply chain minus xor chain, per op",
+  "div": "64-bit divide chain minus xor chain, per op",
+  "rem": "64-bit remainder chain minus xor chain, per op",
+  "shift": "mean of shl and shr chains minus xor chain, per op",
+  "mv": "register move chain minus xor chain, per op",
+  "l1": "sequential load from an 8 KB buffer minus the same loop without the load",
+  "dram": "random 4-byte loads over the largest buffer minus the same loop over 8 KB",
+  "fill": "sequential loads over the largest buffer minus the same loop over 8 KB"
+ },
+ "memory_curve": [
+  {
+   "bytes": 8192,
+   "rand_pj": 0.0,
+   "seq_pj": 0.0,
+   "rand_sd": 0.0,
+   "seq_sd": 0.0
+  },
+  {
+   "bytes": 16384,
+   "rand_pj": 30.75280677252522,
+   "seq_pj": 0.0,
+   "rand_sd": 777.1289648415282,
+   "seq_sd": 274.8881091757059
+  },
+  {
+   "bytes": 32768,
+   "rand_pj": 30.75280677252522,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 1463.097206296206,
+   "seq_sd": 682.7702616228435
+  },
+  {
+   "bytes": 65536,
+   "rand_pj": 373.7182464996804,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 1346.5722319203428,
+   "seq_sd": 139.60723584371866
+  },
+  {
+   "bytes": 131072,
+   "rand_pj": 373.7182464996804,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 2154.627761598923,
+   "seq_sd": 1021.8600014202932
+  },
+  {
+   "bytes": 262144,
+   "rand_pj": 373.7182464996804,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 926.5481331768972,
+   "seq_sd": 271.59654144447944
+  },
+  {
+   "bytes": 524288,
+   "rand_pj": 373.7182464996804,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 856.064123286657,
+   "seq_sd": 276.5454028398024
+  },
+  {
+   "bytes": 1048576,
+   "rand_pj": 373.7182464996804,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 535.4359408603349,
+   "seq_sd": 294.39338178834925
+  },
+  {
+   "bytes": 2097152,
+   "rand_pj": 373.7182464996804,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 681.6417902208344,
+   "seq_sd": 355.66687317937044
+  },
+  {
+   "bytes": 4194304,
+   "rand_pj": 373.7182464996804,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 165.6357304239396,
+   "seq_sd": 132.43990652622747
+  },
+  {
+   "bytes": 8388608,
+   "rand_pj": 373.7182464996804,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 393.4176581831814,
+   "seq_sd": 327.10213422954814
+  },
+  {
+   "bytes": 16777216,
+   "rand_pj": 1479.771894430516,
+   "seq_pj": 60.06331641773431,
+   "rand_sd": 2406.3767654128565,
+   "seq_sd": 282.43433600579544
+  },
+  {
+   "bytes": 33554432,
+   "rand_pj": 17084.993498242162,
+   "seq_pj": 103.66988827224577,
+   "rand_sd": 6375.388548020193,
+   "seq_sd": 511.5567262406583
+  },
+  {
+   "bytes": 67108864,
+   "rand_pj": 28682.28646678402,
+   "seq_pj": 163.39198984547238,
+   "rand_sd": 1926.0386773830055,
+   "seq_sd": 360.5470825987719
+  },
+  {
+   "bytes": 134217728,
+   "rand_pj": 30786.723052318317,
+   "seq_pj": 163.39198984547238,
+   "rand_sd": 1550.0632121657986,
+   "seq_sd": 334.56243247151997
+  },
+  {
+   "bytes": 268435456,
+   "rand_pj": 34988.8015266616,
+   "seq_pj": 163.39198984547238,
+   "rand_sd": 4209.376659398718,
+   "seq_sd": 407.51269395432945
+  }
+ ],
+ "quality": {
+  "max_cv": 0.1427440809429793,
+  "worst_series": "rand@33554432",
+  "warnings": [
+   "No hardware energy counter was available. Energy = measured time x 15 W (given by you). The ratios between operations are measured; the absolute joule scale is not.",
+   "mv: measured -2.64 pJ <= 0 (noise); clamped to 0",
+   "noisy run: rand@33554432 varied 14% between repetitions (close other apps, plug in AC power, or raise --reps)"
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", "docs/demo-profile.json", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble static demo
+        run: |
+          mkdir _site
+          # Demo mode: load the bundled profile instead of calling the local backend
+          sed 's#<head>#<head>\n<script>window.ECOLENS_STATIC = true;</script>#' frontend/index.html > _site/index.html
+          cp docs/demo-profile.json _site/profile.json
+          grep -q "ECOLENS_STATIC = true" _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

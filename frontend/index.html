@@ -774,6 +774,10 @@ textarea:focus { box-shadow: 0 0 0 2px var(--mint); }
    (GET /api/profile, produced by scripts/calibrate.py), in picojoules.
 ------------------------------------------------------------------- */
 const API = (window.ECOLENS_API || "").replace(/\/$/, "");
+/* Static demo (GitHub Pages): no backend. The page loads a bundled profile.json measured
+   on a real machine; calibration and hardware measurement need a local install. */
+const STATIC_DEMO = Boolean(window.ECOLENS_STATIC);
+const REPO_URL = "https://github.com/akshaya-codes/ecolens";
 const M = {};            // weights_pj from the profile: alu, and, shift, mul, div, rem, mv, l1, loop, dram, fill
 const OC = {};           // operator -> cost, rebuilt by syncOperationCosts()
 let PROFILE = null, PROFILE_ERR = "", LAST_MEASURE = null;
@@ -2226,7 +2230,7 @@ function applyProfile(p) {
 
 async function loadProfile() {
   try {
-    const r = await fetch(API + "/api/profile", { cache: "no-store" });
+    const r = await fetch(STATIC_DEMO ? "profile.json" : API + "/api/profile", { cache: "no-store" });
     if (r.status === 404) { PROFILE = null; PROFILE_ERR = ""; return false; }
     if (!r.ok) throw new Error("HTTP " + r.status);
     applyProfile(await r.json());
@@ -2316,7 +2320,7 @@ function profileCard() {
       <p class="eco-muted">Memory: per-access penalty is interpolated from ${p.memory_curve.length} measured buffer sizes
         (${(p.memory_curve[0].bytes / 1024) | 0} KB → ${(p.memory_curve[p.memory_curve.length - 1].bytes / 1048576) | 0} MB).
         These values are read-only: change them by re-calibrating, not by typing.</p>
-      <div class="actions" style="margin-top:12px"><button class="secondary" type="button" onclick="PROFILE=null;run()">Re-calibrate…</button></div>
+      <div class="actions" style="margin-top:12px">${STATIC_DEMO ? `<span class="muted">Demo profile. <a href="${REPO_URL}" target="_blank" rel="noopener">Run EcoLens locally</a> to calibrate your own machine.</span>` : `<button class="secondary" type="button" onclick="PROFILE=null;run()">Re-calibrate…</button>`}</div>
     </section>`;
 }
 
@@ -2354,6 +2358,7 @@ function fixedProgram(src) {              // same loop as simulate(), but return
 
 async function measureOnHardware() {
   const src = code.value;
+  if (STATIC_DEMO) { LAST_MEASURE = { src, state: "static" }; run(); return; }
   let before, after, mBefore, mAfter;
   try {
     setNames(src);
@@ -2386,6 +2391,12 @@ function measureCard(src, total, after) {
   if (!m) return `<section class="card">${head}
       <p class="muted">Compiles your program (before and after all fixes) to C, runs both on this machine for about
       two seconds each, and reads the energy used. No model involved.</p>${btn}</section>`;
+  if (m.state === "static") return `<section class="card">${head}
+      <p>This is the hosted demo, so nothing runs on your machine: measuring compiles and executes code, which
+      only happens when you run EcoLens locally. On the Apple M2 that produced this profile, the demo program's
+      fixes gave a <b>68.3% measured saving</b> (68.2–68.4% over four runs) against 66.0% predicted, with both versions returning the same value.</p>
+      <p class="muted">To measure your own code on your own CPU, follow the quick start in the
+      <a href="${REPO_URL}" target="_blank" rel="noopener">repository</a>.</p></section>`;
   if (m.state === "running") return `<section class="card">${head}<p class="muted">Measuring… compiling and running both versions (about 10 s).</p></section>`;
   if (m.state === "error") return `<section class="card err">${head}<p>${esc(m.error)}</p>${btn}</section>`;
   const d = m.data, b = d.before, a = d.after;

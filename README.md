@@ -2,6 +2,8 @@
 
 **Find the line of code that's burning energy, using costs measured on *your* machine, then prove the fix works by running it.**
 
+**▶ [Try the live demo](https://akshaya-codes.github.io/ecolens/)**: edit code in the browser and watch the energy map update, using a profile measured on an Apple M2. Measuring your own hardware needs the local install below.
+
 Most code-energy estimators multiply operation counts by a fixed table of costs that says little about the hardware the code actually runs on. EcoLens calibrates those costs on your own CPU, prices every line of a program, suggests rewrites, and then compiles and runs the before and after versions to check whether the predicted saving is real.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
@@ -35,11 +37,11 @@ Demo program: two loops over 65,536-element arrays. One line, `s = s + a[j] / 4 
 
 | | Intel Core (Windows 11) | Apple M2 (macOS) |
 |---|---:|---:|
-| Divide vs add (measured) | **32.3×** | **7.0×** |
-| Modulo vs add (measured) | 32.5× | 9.5× |
+| Divide vs add (measured) | **32.3×** | **7.1×** |
+| Modulo vs add (measured) | 32.5× | 9.7× |
 | Hottest line's share of energy | 79% | 51% |
-| Model-predicted saving (all fixes) | 84.9% | 66.6% |
-| **Measured saving** | **70.8%** | **68.9%** |
+| Model-predicted saving (all fixes) | 84.9% | 66.0% |
+| **Measured saving** | **70.8%** | **68.3%** (68.2–68.4, 4 runs) |
 | Same return value before/after | ✓ | ✓ |
 
 The same code has very different hot spots on different CPUs. Integer division is about 32× an add on the Intel machine but only about 7× on Apple Silicon. That is exactly why EcoLens calibrates per machine instead of using a fixed table. On both machines, the measured saving confirms that the rewrites help, while the gap between predicted and measured savings shows why every estimate should be checked with a real run.
