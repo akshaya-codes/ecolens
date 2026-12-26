@@ -116,6 +116,10 @@ GitHub Actions runs the suite on Ubuntu with Python 3.12 on every push and pull 
 
 Real RAPL measurements on Linux, floating-point kernels, and testing rewrites against negative inputs before suggesting them.
 
----
+## Team
 
-Built as a team university project on energy-aware compilation.
+Built as a university project on energy-aware compilation by:
+
+- **Akshaya Rajan** ([@akshaya-codes](https://github.com/akshaya-codes))
+- **Lavanya R**
+- **T Srividya**
