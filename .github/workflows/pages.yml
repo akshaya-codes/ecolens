@@ -24,9 +24,10 @@ jobs:
         run: |
           mkdir _site
           # Demo mode: load the bundled profile instead of calling the local backend
-          sed 's#<head>#<head>\n<script>window.ECOLENS_STATIC = true;</script>#' frontend/index.html > _site/index.html
+          # Only the document's own <head> line: the page also contains "<head>" inside a JS template.
+          sed '0,/^<head>$/s##<head>\n<script>window.ECOLENS_STATIC = true;</script>#' frontend/index.html > _site/index.html
           cp docs/demo-profile.json _site/profile.json
-          grep -q "ECOLENS_STATIC = true" _site/index.html
+          test "$(grep -c 'ECOLENS_STATIC = true' _site/index.html)" = 1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
