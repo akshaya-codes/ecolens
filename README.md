@@ -44,6 +44,8 @@ Demo program: two loops over 65,536-element arrays. One line, `s = s + a[j] / 4 
 | **Measured saving** | **70.8%** | **68.3%** (68.2–68.4, 4 runs) |
 | Same return value before/after | ✓ | ✓ |
 
+Neither machine exposes RAPL, so both savings come from measured run time (energy = time × assumed watts). The percentage saving doesn't depend on the wattage chosen, but it is a run-time measurement, not a reading from an energy counter.
+
 The same code has very different hot spots on different CPUs. Integer division is about 32× an add on the Intel machine but only about 7× on Apple Silicon. That is exactly why EcoLens calibrates per machine instead of using a fixed table. On both machines, the measured saving confirms that the rewrites help, while the gap between predicted and measured savings shows why every estimate should be checked with a real run.
 
 <p align="center">
